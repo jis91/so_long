@@ -56,28 +56,11 @@ static void	check_elements(t_game *game)
 	int	p_count;
 	int	e_count;
 	int	c_count;
-	int	y;
-	int	x;
 
 	p_count = 0;
 	e_count = 0;
 	c_count = 0;
-	y = 0;
-	while (y < game->map.height)
-	{
-		x = 0;
-		while (x < game->map.width)
-		{
-			if (game->map.grid[y][x] == 'P')
-				p_count++;
-			if (game->map.grid[y][x] == 'E')
-				e_count++;
-			if (game->map.grid[y][x] == 'C')
-				c_count++;
-			x++;
-		}
-		y++;
-	}
+	count_elements(game, &p_count, &e_count, &c_count);
 	if (p_count != 1 || e_count != 1 || c_count < 1)
 		error_exit(game, "Error\nInvalid number of P, E or C");
 }

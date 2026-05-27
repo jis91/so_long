@@ -12,6 +12,29 @@
 
 #include "so_long.h"
 
+void	count_elements(t_game *game, int *p, int *e, int *c)
+{
+	int		x;
+	int		y;
+
+	x = 0;
+	while (x < game->map.height)
+	{
+		y = 0;
+		while (y < game->map.width)
+		{
+			if (game->map.grid [x][y] == 'P')
+				(*p)++;
+			if (game->map.grid [x][y] == 'E')
+				(*e)++;
+			if (game->map.grid [x][y] == 'C')
+				(*c)++;
+			y++;
+		}
+		x++;
+	}
+}
+
 void	free_map(char **map, int height)
 {
 	int	y;

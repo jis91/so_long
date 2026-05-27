@@ -13,7 +13,7 @@
 #ifndef SO_LONG_H
 # define SO_LONG_H
 
-# include "mlx.h"
+# include "mlx/mlx.h"
 # include "libft/libft.h"
 # include <fcntl.h>
 # include <unistd.h>
@@ -95,6 +95,7 @@ int		close_game(t_game *game);
 void	move_player(t_game *game, int dx, int dy);
 
 /* ── Utils ── */
+void	count_elements(t_game *game, int *p, int *e, int *c);
 void	free_map(char **map, int height);
 void	error_exit(t_game *game, char *msg);
 

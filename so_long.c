@@ -25,7 +25,7 @@ int	main(int argc, char **argv)
 	load_textures(&game);
 	render_map(&game);
 	mlx_hook(game.win, EVENT_KEY_PRESS, 0, handle_key, &game);
-	mlx_hook(game.win, EVENT_DESTROY, 0, handle_close, &game);
+	mlx_hook(game.win, EVENT_DESTROY, 0, close_game, &game);
 	mlx_loop(game.mlx);
 	return (0);
 }
